@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YCT 1 复习 第一课到第六课 | Lingyuan Laoshi</title>
+<style>
+:root{
+  --cream:#fff8df; --pale:#ffe9ae; --peach:#ffd19a; --orange:#ef8f2f;
+  --deep:#b96218; --earth:#9a641f; --ink:#4d3216; --white:#fff;
+  --ok:#2f9e63; --bad:#d64b42; --shadow:0 10px 30px rgba(123,76,20,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;background:
+radial-gradient(circle at 10% 0%,#fff2c8 0,transparent 30%),
+linear-gradient(180deg,#fffaf0,#fff3d4);color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,223,.94);backdrop-filter:blur(10px);
+border-bottom:1px solid rgba(154,100,31,.18)}
+.head{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.logo{width:68px;height:68px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow);overflow:hidden;border:1px solid rgba(154,100,31,.18);flex:0 0 auto}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:clamp(18px,3vw,28px);margin:0}.brand p{margin:2px 0 0;color:#7d5d35;font-size:13px}
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:10px 15px;cursor:pointer;font-weight:700;transition:.2s;
+background:#fff;color:var(--deep);box-shadow:0 4px 12px rgba(123,76,20,.12)}
+.btn:hover{transform:translateY(-2px)}.btn.primary{background:linear-gradient(135deg,var(--orange),var(--deep));color:#fff}
+select{border:1px solid #e4b96f;border-radius:12px;padding:9px;background:#fff7e8;color:var(--ink)}
+main{max-width:1200px;margin:auto;padding:22px 18px 50px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;background:linear-gradient(135deg,#fff4c7,#ffd699);
+border:1px solid #edbd68;border-radius:28px;padding:28px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"学";position:absolute;right:18px;bottom:-35px;font-size:170px;color:rgba(255,255,255,.35);font-weight:900}
+.hero h2{font-size:clamp(28px,5vw,52px);margin:0 0 10px;color:#8b4e13}.hero p{font-size:17px;max-width:700px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-self:center;z-index:1}
+.stat{background:rgba(255,255,255,.75);padding:14px;border-radius:18px;text-align:center;border:1px solid rgba(255,255,255,.9)}
+.stat b{display:block;font-size:28px;color:var(--deep)}
+nav.tabs{display:flex;gap:10px;overflow:auto;padding:18px 2px 8px;scrollbar-width:thin}
+.tab{white-space:nowrap;border:0;border-radius:14px;padding:12px 16px;background:#fff1cf;color:#76501e;
+font-weight:800;cursor:pointer;border:1px solid #f0ca85}.tab.active{background:var(--deep);color:#fff}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid #f0d7a7;border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-top:14px}
+.card h3{margin-top:0;font-size:23px}.question{font-size:clamp(26px,4vw,40px);font-weight:800;text-align:center;
+padding:20px;border-radius:18px;background:var(--cream);margin:12px 0}
+.sub{font-size:16px;color:#7a6548;text-align:center}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.option{border:2px solid #f0d29c;border-radius:16px;background:#fffaf0;padding:14px;cursor:pointer;
+font-weight:700;color:var(--ink)}.option:hover{border-color:var(--orange);transform:translateY(-1px)}
+.option.correct{background:#e8f8ef;border-color:var(--ok);color:#17643d}.option.wrong{background:#fff0ef;border-color:var(--bad);color:#8b2e28}
+.feedback{min-height:30px;text-align:center;font-weight:800;margin-top:14px}.good{color:var(--ok)}.bad{color:var(--bad)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.progress{height:12px;background:#f3dfb7;border-radius:999px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--earth));width:0}
+.scorebar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+input.answer{width:100%;padding:15px;border-radius:14px;border:2px solid #e7c37c;font-size:24px;text-align:center;outline:none}
+input.answer:focus{border-color:var(--orange)}
+.word-bank,.built{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:62px;padding:12px;border-radius:16px}
+.word-bank{background:#fff5d8}.built{background:#fff;border:2px dashed #e0b966;margin-bottom:12px}
+.word-chip{border:0;border-radius:12px;padding:11px 14px;background:#ffd89e;font-size:22px;font-weight:800;cursor:pointer}
+.vocab-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.vocab-card{background:linear-gradient(180deg,#fff,#fff8e8);border:1px solid #efd19a;border-radius:18px;padding:16px;
+cursor:pointer;position:relative;transition:.2s}.vocab-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.hanzi{font-size:34px;font-weight:900;color:#8e4d15}.pinyin{color:var(--deep);font-weight:800;margin:4px 0}.meaning{font-size:14px}
+.unit{position:absolute;right:10px;top:10px;background:#ffe3ae;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:800}
+.speaker{font-size:28px;border:0;background:#fff1d2;border-radius:50%;width:52px;height:52px;cursor:pointer}
+.final-score{text-align:center;font-size:34px;font-weight:900;color:var(--deep);padding:20px}
+footer{text-align:center;color:#85673f;padding:24px;font-size:13px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.confetti i{position:absolute;width:9px;height:14px;background:#f6a32b;top:-20px;animation:fall 1.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:20px}.stats{grid-template-columns:repeat(4,1fr)}.stat{padding:9px}.stat b{font-size:20px}.options{grid-template-columns:1fr}.header-actions select{display:none}.head{align-items:flex-start}.logo{width:54px;height:54px}.card{padding:16px}.question{font-size:28px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="head">
+  <div class="logo"><img src="data:image/jpeg;base64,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"></div>
+  <div class="brand">
+   <h1>YCT 1 复习 第一课到第六课</h1>
+   <p>Lingyuan Laoshi | 🌟 Ôn tập từ vựng, mẫu câu, đọc hiểu & ghép câu YCT 1</p>
+  </div>
+  <div class="header-actions">
+   <select id="unitFilter" onchange="renderVocab()">
+    <option value="all">Tất cả bài (1-6)</option>
+    <option value="Bài 1">Bài 1</option>
+    <option value="Bài 2">Bài 2</option>
+    <option value="Bài 3">Bài 3</option>
+    <option value="Bài 4">Bài 4</option>
+    <option value="Bài 5">Bài 5</option>
+    <option value="Bài 6">Bài 6</option>
+   </select>
+   <button class="btn" onclick="speakText('你好，欢迎来到汉语学习！')">🔊 Phát âm mẫu</button>
+   <button class="btn primary" onclick="resetAll()">🔄 Làm lại tất cả</button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="hero">
+  <div>
+   <h2>YCT 1 Review (Bài 1 - 6)</h2>
+   <p>Trò chơi ôn tập tương tác nâng cao dành cho học sinh YCT 1. Bao gồm: Từ vựng flashcard, Trắc nghiệm từ vựng, Nhìn chữ đoán nghĩa, Đọc hiểu chọn đáp án và Sắp xếp câu hoàn chỉnh.</p>
+  </div>
+  <div class="stats">
+   <div class="stat"><span id="scoreAll">0</span><b>Tổng điểm</b></div>
+   <div class="stat"><span id="vocabCount">0</span><b>Từ vựng</b></div>
+   <div class="stat"><span id="quizCount">0</span><b>Câu trắc nghiệm</b></div>
+   <div class="stat"><span id="sentCount">0</span><b>Luyện ghép câu</b></div>
+  </div>
+ </section>
+
+ <nav class="tabs">
+  <button class="tab active" onclick="switchTab('vocab', this)">📖 Từ vựng (Vocabulary)</button>
+  <button class="tab" onclick="switchTab('mcq', this)">🧩 Trắc nghiệm chọn từ</button>
+  <button class="tab" onclick="switchTab('reading', this)">💬 Đọc hiểu (Reading)</button>
+  <button class="tab" onclick="switchTab('sentence', this)">✍️ Luyện ghép câu</button>
+ </nav>
+
+ <section id="vocab" class="panel active">
+  <div class="card">
+   <h3>📖 Danh sách từ vựng YCT 1 (Bài 1 - Bài 6)</h3>
+   <div class="vocab-toolbar">
+    <input type="text" id="vocabSearch" placeholder="🔍 Tìm chữ Hán, Pinyin, Tiếng Việt, Tiếng Anh..." oninput="renderVocab()" style="flex:1;min-width:220px;padding:10px 14px;border-radius:12px;border:1px solid #e2b76c;background:#fffaf0">
+   </div>
+   <div id="vocabGrid" class="vocab-grid"></div>
+  </div>
+ </section>
+
+ <section id="mcq" class="panel">
+  <div class="card">
+   <div class="scorebar">
+    <span>🧩 Trắc nghiệm từ vựng & mẫu câu</span>
+    <span>Điểm: <span id="mcqScore">0</span></span>
+   </div>
+   <div class="progress"><span id="mcqProgress"></span></div>
+   <div class="question" id="mcqQ"></div>
+   <div class="sub" id="mcqSub"></div>
+   <div class="options" id="mcqOpts"></div>
+   <div class="feedback" id="mcqFb"></div>
+   <div class="controls">
+    <button class="speaker" onclick="speakCurrentMCQ()">🔊</button>
+    <button class="btn primary" id="nextMCQBtn" onclick="nextMCQ()">Câu tiếp theo ➔</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="reading" class="panel">
+  <div class="card">
+   <div class="scorebar">
+    <span>💬 Đọc hiểu hội thoại</span>
+    <span>Điểm: <span id="readScore">0</span></span>
+   </div>
+   <div class="progress"><span id="readProgress"></span></div>
+   <div class="question" id="readQ"></div>
+   <div class="sub" id="readSub"></div>
+   <div class="options" id="readOpts"></div>
+   <div class="feedback" id="readFb"></div>
+   <div class="controls">
+    <button class="speaker" onclick="speakCurrentRead()">🔊</button>
+    <button class="btn primary" id="nextReadBtn" onclick="nextRead()">Câu tiếp theo ➔</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="sentence" class="panel">
+  <div class="card">
+   <div class="scorebar">
+    <span>✍️ Luyện ghép câu tiếng Trung</span>
+    <span>Điểm: <span id="sentScore">0</span></span>
+   </div>
+   <div class="progress"><span id="sentProgress"></span></div>
+   <div id="sentenceCard"></div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ 💖 Thiết kế bài giảng ôn tập YCT 1 bởi <b>Lingyuan Laoshi</b>. Hỗ trợ phát âm chuẩn Chữ Hán, Pinyin, Tiếng Việt & Tiếng Anh.
+</footer>
+
+<div id="confetti" class="confetti"></div>
+
+<script>
+const DATA = {
+  vocab: [
+    { unit: "Bài 1", hanzi: "你好", pinyin: "nǐ hǎo", vi: "Xin chào", en: "Hello" },
+    { unit: "Bài 1", hanzi: "再见", pinyin: "zài jiàn", vi: "Tạm biệt", en: "Goodbye" },
+    { unit: "Bài 1", hanzi: "老师", pinyin: "lǎo shī", vi: "Thầy/Cô giáo", en: "Teacher" },
+    { unit: "Bài 1", hanzi: "叫", pinyin: "jiào", vi: "Tên là / Gọi là", en: "To be called" },
+    { unit: "Bài 1", hanzi: "什么", pinyin: "shén me", vi: "Cái gì", en: "What" },
+    { unit: "Bài 1", hanzi: "名字", pinyin: "míng zi", vi: "Tên", en: "Name" },
+    { unit: "Bài 1", hanzi: "我", pinyin: "wǒ", vi: "Tôi / Tớ", en: "I / Me" },
+    { unit: "Bài 2", hanzi: "家", pinyin: "jiā", vi: "Gia đình / Nhà", en: "Family / Home" },
+    { unit: "Bài 2", hanzi: "有", pinyin: "yǒu", vi: "Có", en: "Have / Has" },
+    { unit: "Bài 2", hanzi: "口", pinyin: "kǒu", vi: "Lượng từ chỉ người trong gia đình", en: "Measure word for family members" },
+    { unit: "Bài 2", hanzi: "人", pinyin: "rén", vi: "Người", en: "Person / People" },
+    { unit: "Bài 2", hanzi: "爸爸", pinyin: "bà ba", vi: "Bố", en: "Dad / Father" },
+    { unit: "Bài 2", hanzi: "妈妈", pinyin: "mā ma", vi: "Mẹ", en: "Mom / Mother" },
+    { unit: "Bài 2", hanzi: "哥哥", pinyin: "gē ge", vi: "Anh trai", en: "Older brother" },
+    { unit: "Bài 2", hanzi: "姐姐", pinyin: "jiě jie", vi: "Chị gái", en: "Older sister" },
+    { unit: "Bài 2", hanzi: "弟弟", pinyin: "dì di", vi: "Em trai", en: "Younger brother" },
+    { unit: "Bài 2", hanzi: "妹妹", pinyin: "mèi mei", vi: "Em gái", en: "Younger sister" },
+    { unit: "Bài 3", hanzi: "几", pinyin: "jǐ", vi: "Mấy", en: "How many / How much" },
+    { unit: "Bài 3", hanzi: "岁", pinyin: "suì", vi: "Tuổi", en: "Years old" },
+    { unit: "Bài 3", hanzi: "岁了", pinyin: "suì le", vi: "Đã ... tuổi rồi", en: "... years old now" },
+    { unit: "Bài 3", hanzi: "一", pinyin: "yī", vi: "Một (1)", en: "One (1)" },
+    { unit: "Bài 3", hanzi: "二", pinyin: "èr", vi: "Hai (2)", en: "Two (2)" },
+    { unit: "Bài 3", hanzi: "三", pinyin: "sān", vi: "Ba (3)", en: "Three (3)" },
+    { unit: "Bài 3", hanzi: "四", pinyin: "sì", vi: "Bốn (4)", en: "Four (4)" },
+    { unit: "Bài 3", hanzi: "五", pinyin: "wǔ", vi: "Năm (5)", en: "Five (5)" },
+    { unit: "Bài 3", hanzi: "六", pinyin: "liù", vi: "Sáu (6)", en: "Six (6)" },
+    { unit: "Bài 3", hanzi: "七", pinyin: "qī", vi: "Bảy (7)", en: "Seven (7)" },
+    { unit: "Bài 3", hanzi: "八", pinyin: "bā", vi: "Tám (8)", en: "Eight (8)" },
+    { unit: "Bài 3", hanzi: "九", pinyin: "jiǔ", vi: "Chín (9)", en: "Nine (9)" },
+    { unit: "Bài 3", hanzi: "十", pinyin: "shí", vi: "Mười (10)", en: "Ten (10)" },
+    { unit: "Bài 4", hanzi: "个", pinyin: "gè", vi: "Lượng từ chung (cái, con, người)", en: "General measure word" },
+    { unit: "Bài 4", hanzi: "大", pinyin: "dà", vi: "To / Lớn", en: "Big" },
+    { unit: "Bài 4", hanzi: "小", pinyin: "xiǎo", vi: "Nhỏ / Bé", en: "Small / Little" },
+    { unit: "Bài 4", hanzi: "高", pinyin: "gāo", vi: "Cao", en: "Tall" },
+    { unit: "Bài 4", hanzi: "头发", pinyin: "tóu fa", vi: "Tóc", en: "Hair" },
+    { unit: "Bài 4", hanzi: "长", pinyin: "cháng", vi: "Dài", en: "Long" },
+    { unit: "Bài 4", hanzi: "眼睛", pinyin: "yǎn jing", vi: "Mắt", en: "Eyes" },
+    { unit: "Bài 4", hanzi: "不", pinyin: "bù", vi: "Không (Phủ định)", en: "No / Not" },
+    { unit: "Bài 5", hanzi: "去", pinyin: "qù", vi: "Đi", en: "To go" },
+    { unit: "Bài 5", hanzi: "学校", pinyin: "xué xiào", vi: "Trường học", en: "School" },
+    { unit: "Bài 5", hanzi: "看", pinyin: "kàn", vi: "Nhìn / Xem / Đọc", en: "To look / To see / To watch" },
+    { unit: "Bài 5", hanzi: "爱", pinyin: "ài", vi: "Yêu / Thích", en: "To love" },
+    { unit: "Bài 5", hanzi: "吃", pinyin: "chī", vi: "Ăn", en: "To eat" },
+    { unit: "Bài 5", hanzi: "苹果", pinyin: "píng guǒ", vi: "Quả táo", en: "Apple" },
+    { unit: "Bài 5", hanzi: "喝", pinyin: "hē", vi: "Uống", en: "To drink" },
+    { unit: "Bài 5", hanzi: "牛奶", pinyin: "niú nǎi", vi: "Sữa bò", en: "Milk" },
+    { unit: "Bài 5", hanzi: "水", pinyin: "shuǐ", vi: "Nước", en: "Water" },
+    { unit: "Bài 6", hanzi: "这", pinyin: "zhè", vi: "Đây / Này", en: "This" },
+    { unit: "Bài 6", hanzi: "是", pinyin: "shì", vi: "Là", en: "To be (am/is/are)" },
+    { unit: "Bài 6", hanzi: "谁", pinyin: "shéi / shuí", vi: "Ai", en: "Who / Whom" },
+    { unit: "Bài 6", hanzi: "的", pinyin: "de", vi: "Của (Trợ từ sở hữu)", en: "Possessive particle ('s)" },
+    { unit: "Bài 6", hanzi: "狗", pinyin: "gǒu", vi: "Con chó", en: "Dog" },
+    { unit: "Bài 6", hanzi: "猫", pinyin: "māo", vi: "Con mèo", en: "Cat" },
+    { unit: "Bài 6", hanzi: "鸟", pinyin: "niǎo", vi: "Con chim", en: "Bird" }
+  ],
+  mcq: [
+    { q: "你好", sub: "Chọn nghĩa tiếng Việt đúng", options: ["Xin chào", "Tạm biệt", "Cảm ơn", "Xin lỗi"], answer: 0, say: "你好" },
+    { q: "再见", sub: "Nghĩa của từ này là gì?", options: ["Xin chào", "Tạm biệt", "Thầy giáo", "Học sinh"], answer: 1, say: "再见" },
+    { q: "老师", sub: "Pinyin chuẩn của từ này là gì?", options: ["lǎo shī", "lǎo xī", "nǎo shī", "lǎo shí"], answer: 0, say: "老师" },
+    { q: "你叫什么名字？", sub: "Câu này có nghĩa là gì?", options: ["Bạn bao nhiêu tuổi?", "Gia đình bạn có mấy người?", "Bạn tên là gì?", "Bạn đi đâu đấy?"], answer: 2, say: "你叫什么名字？" },
+    { q: "我家有四口人。", sub: "Chọn nghĩa chính xác nhất", options: ["Nhà tôi có 3 người.", "Nhà tôi có 4 người.", "Nhà tôi có 5 người.", "Tôi có 4 em gái."], answer: 1, say: "我家有四口人。" },
+    { q: "哥哥", sub: "Đây là xưng hô với ai trong gia đình?", options: ["Bố", "Mẹ", "Anh trai", "Chị gái"], answer: 2, say: "哥哥" },
+    { q: "姐姐", sub: "Từ này có nghĩa là gì?", options: ["Em gái", "Chị gái", "Bà nội", "Mẹ"], answer: 1, say: "姐姐" },
+    { q: "你几岁了？", sub: "Mục đích của câu hỏi này là gì?", options: ["Hỏi tên", "Hỏi tuổi", "Hỏi số lượng người", "Hỏi thức ăn thích ăn"], answer: 1, say: "你几岁了？" },
+    { q: "我七岁了。", sub: "Bạn nhỏ này bao nhiêu tuổi?", options: ["5 tuổi", "6 tuổi", "7 tuổi", "8 tuổi"], answer: 2, say: "我七岁了。" },
+    { q: "大", sub: "Từ trái nghĩa với từ này là gì?", options: ["高", "长", "小", "不"], answer: 2, say: "大" },
+    { q: "头发长", sub: "Dịch sang tiếng Việt", options: ["Mắt to", "Tóc dài", "Dáng cao", "Chân dài"], answer: 1, say: "头发长" },
+    { q: "去学校", sub: "Cụm từ này nghĩa là gì?", options: ["Đi học / Đến trường", "Đi về nhà", "Đi ăn cơm", "Đi xem phim"], answer: 0, say: "去学校" },
+    { q: "吃苹果", sub: "Hành động nào đúng?", options: ["Uống sữa", "Uống nước", "Ăn táo", "Xem tivi"], answer: 2, say: "吃苹果" },
+    { q: "喝牛奶", sub: "Chọn nghĩa tương ứng", options: ["Uống nước", "Uống sữa", "Ăn cơm", "Ăn táo"], answer: 1, say: "喝牛奶" },
+    { q: "这是谁的狗？", sub: "Câu hỏi này hỏi về cái gì?", options: ["Đây là con gì?", "Con chó này bao nhiêu tuổi?", "Đây là con chó của ai?", "Con chó này to hay nhỏ?"], answer: 2, say: "这是谁的狗？" }
+  ],
+  reading: [
+    { q: "A: 你叫什么名字？\nB: _____", sub: "Chọn câu trả lời phù hợp nhất", options: ["我叫心心。", "我七岁了。", "我家有三口人。", "很高兴。"], answer: 0, say: "你叫什么名字？我叫心心。" },
+    { q: "A: 你家有几口人？\nB: 我家有____口人，爸爸、妈妈和我。", sub: "Điền số thích hợp vào chỗ trống", options: ["二", "三", "四", "五"], answer: 1, say: "你家有几口人？我家有三口人，爸爸、妈妈和我。" },
+    { q: "A: ____几岁了？\nB: 我六岁了。", sub: "Chọn từ còn thiếu", options: ["我", "你", "他", "谁"], answer: 1, say: "你几岁了？我六岁了。" },
+    { q: "A: 你的个子怎么样？\nB: 我不____，我很高。", sub: "Chọn từ điền vào chỗ trống", options: ["大", "小", "矮 / 小", "长"], answer: 2, say: "我不小，我很高。" },
+    { q: "A: 你去哪儿？\nB: 我去____。", sub: "Chọn địa điểm thích hợp", options: ["苹果", "牛奶", "学校", "头发"], answer: 2, say: "你去哪儿？我去学校。" },
+    { q: "A: 你爱吃什么？\nB: 我爱吃____。", sub: "Chọn món ăn đúng", options: ["水", "牛奶", "苹果", "学校"], answer: 2, say: "你爱吃什么？我爱吃苹果。" },
+    { q: "A: 这是谁的猫？\nB: 这是____的猫。", sub: "Chọn từ thích hợp", options: ["我", "什么", "几", "不"], answer: 0, say: "这是谁的猫？这是我的猫。" },
+    { q: "A: 你的头发长吗？\nB: 我的头发不长，很____。", sub: "Chọn từ trái nghĩa với 长", options: ["大", "高", "短 / 小", "有"], answer: 2, say: "我的头发不长，很短。" }
+  ],
+  sentence: [
+    { words: ["我", "叫", "心心"], answer: "我叫心心", vi: "Tôi tên là Xinxin.", say: "我叫心心。" },
+    { words: ["我家", "有", "四口", "人"], answer: "我家有四口人", vi: "Nhà tôi có 4 người.", say: "我家有四口人。" },
+    { words: ["我", "八岁", "了"], answer: "我八岁了", vi: "Tớ 8 tuổi rồi.", say: "我八岁了。" },
+    { words: ["我的", "头发", "很长"], answer: "我的头发很长", vi: "Tóc của tớ rất dài.", say: "我的头发很长。" },
+    { words: ["我", "去", "学校"], answer: "我去学校", vi: "Tôi đi đến trường.", say: "我去学校。" },
+    { words: ["我", "爱", "吃", "苹果"], answer: "我爱吃苹果", vi: "Tớ thích ăn táo.", say: "我爱吃苹果。" },
+    { words: ["这", "是", "我的", "狗"], answer: "这是我的狗", vi: "Đây là con chó của tôi.", say: "这是我的狗。" },
+    { words: ["哥哥", "不", "高"], answer: "哥哥不高", vi: "Anh trai không cao.", say: "哥哥不高。" }
+  ]
+};
+
+let scores = { mcq: 0, read: 0, sent: 0 };
+let states = { mcq: 0, read: 0, sentence: 0 };
+let decks = { mcq: [], read: [], sentence: [] };
+
+function shuffledIndexes(n) {
+  let a = Array.from({length: n}, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initDecks() {
+  decks.mcq = shuffledIndexes(DATA.mcq.length);
+  decks.read = shuffledIndexes(DATA.reading.length);
+  decks.sentence = shuffledIndexes(DATA.sentence.length);
+}
+
+function updateHeaderStats() {
+  document.querySelector('#vocabCount').textContent = DATA.vocab.length;
+  document.querySelector('#quizCount').textContent = DATA.mcq.length + DATA.reading.length;
+  document.querySelector('#sentCount').textContent = DATA.sentence.length;
+  document.querySelector('#scoreAll').textContent = scores.mcq + scores.read + scores.sent;
+}
+
+function speakText(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn không hỗ trợ phát âm tự động.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  let u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function norm(s){ return (s||'').replace(/\s+/g,'').toLowerCase(); }
+
+function triggerConfetti() {
+  let c = document.getElementById('confetti');
+  c.innerHTML = '';
+  for (let i = 0; i < 30; i++) {
+    let el = document.createElement('i');
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDelay = Math.random() * 0.5 + 's';
+    el.style.backgroundColor = ['#ef8f2f', '#2f9e63', '#d64b42', '#ffe3ae'][Math.floor(Math.random() * 4)];
+    c.appendChild(el);
+  }
+  setTimeout(() => c.innerHTML = '', 1800);
+}
+
+function mark(ok, fbEl, extraMsg) {
+  if (ok) {
+    fbEl.innerHTML = `<span class="good">🎉 Chính xác! Rất giỏi!</span> ${extraMsg || ''}`;
+    triggerConfetti();
+  } else {
+    fbEl.innerHTML = `<span class="bad">❌ Chưa đúng rồi, hãy thử lại nhé!</span> ${extraMsg || ''}`;
+  }
+}
+
+function renderMCQ() {
+  let idx = decks.mcq[states.mcq];
+  let item = DATA.mcq[idx];
+  document.querySelector('#mcqQ').textContent = item.q;
+  document.querySelector('#mcqSub').textContent = item.sub;
+  document.querySelector('#mcqScore').textContent = scores.mcq;
+  document.querySelector('#mcqProgress').style.width = ((states.mcq + 1) / DATA.mcq.length * 100) + '%';
+  let fb = document.querySelector('#mcqFb');
+  fb.innerHTML = '';
+  let opts = document.querySelector('#mcqOpts');
+  opts.innerHTML = '';
+  
+  item.options.forEach((opt, i) => {
+    let btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      let isCorrect = (i === item.answer);
+      if (isCorrect) {
+        btn.classList.add('correct');
+        scores.mcq += 10;
+        document.querySelector('#mcqScore').textContent = scores.mcq;
+        updateHeaderStats();
+        mark(true, fb);
+      } else {
+        btn.classList.add('wrong');
+        mark(false, fb, `<div>Đáp án đúng là: <b>${item.options[item.answer]}</b></div>`);
+      }
+      Array.from(opts.children).forEach(b => b.disabled = true);
+      speakText(item.say || item.q);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function speakCurrentMCQ() {
+  let idx = decks.mcq[states.mcq];
+  speakText(DATA.mcq[idx].say || DATA.mcq[idx].q);
+}
+
+function nextMCQ() {
+  states.mcq = (states.mcq + 1) % DATA.mcq.length;
+  if (states.mcq === 0) decks.mcq = shuffledIndexes(DATA.mcq.length);
+  renderMCQ();
+}
+
+function renderRead() {
+  let idx = decks.read[states.read];
+  let item = DATA.reading[idx];
+  document.querySelector('#readQ').style.whiteSpace = 'pre-line';
+  document.querySelector('#readQ').textContent = item.q;
+  document.querySelector('#readSub').textContent = item.sub;
+  document.querySelector('#readScore').textContent = scores.read;
+  document.querySelector('#readProgress').style.width = ((states.read + 1) / DATA.reading.length * 100) + '%';
+  let fb = document.querySelector('#readFb');
+  fb.innerHTML = '';
+  let opts = document.querySelector('#readOpts');
+  opts.innerHTML = '';
+
+  item.options.forEach((opt, i) => {
+    let btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.onclick = () => {
+      let isCorrect = (i === item.answer);
+      if (isCorrect) {
+        btn.classList.add('correct');
+        scores.read += 10;
+        document.querySelector('#readScore').textContent = scores.read;
+        updateHeaderStats();
+        mark(true, fb);
+      } else {
+        btn.classList.add('wrong');
+        mark(false, fb, `<div>Đáp án đúng là: <b>${item.options[item.answer]}</b></div>`);
+      }
+      Array.from(opts.children).forEach(b => b.disabled = true);
+      speakText(item.say || item.q);
+    };
+    opts.appendChild(btn);
+  });
+}
+
+function speakCurrentRead() {
+  let idx = decks.read[states.read];
+  speakText(DATA.reading[idx].say || DATA.reading[idx].q);
+}
+
+function nextRead() {
+  states.read = (states.read + 1) % DATA.reading.length;
+  if (states.read === 0) decks.read = shuffledIndexes(DATA.reading.length);
+  renderRead();
+}
+
+function renderSentence() {
+  let pos = states.sentence;
+  let idx = decks.sentence[pos];
+  let item = DATA.sentence[idx];
+  document.querySelector('#sentScore').textContent = scores.sent;
+  document.querySelector('#sentProgress').style.width = ((pos + 1) / DATA.sentence.length * 100) + '%';
+  let card = document.querySelector('#sentenceCard');
+
+  let shuffledWords = [...item.words];
+  for (let i = shuffledWords.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [shuffledWords[i], shuffledWords[j]] = [shuffledWords[j], shuffledWords[i]];
+  }
+
+  card.innerHTML = `
+    <div class="sub">Dịch nghĩa: <b>"${item.vi}"</b></div>
+    <div style="margin:16px 0">
+      <div class="built" id="sentenceBuilt"></div>
+      <div class="word-bank" id="sentenceBank"></div>
+    </div>
+    <div class="feedback" id="sentenceFb"></div>
+    <div class="controls">
+      <button class="speaker" onclick="speakText('${item.say || item.answer}')">🔊</button>
+      <button class="btn" id="resetSentence">Xóa làm lại</button>
+      <button class="btn primary" id="checkSentence">Kiểm tra</button>
+      <button class="btn primary" id="nextSentence">Câu tiếp ➔</button>
+    </div>
+  `;
+
+  let built = [];
+  let bank = [...shuffledWords];
+  let builtEl = card.querySelector('#sentenceBuilt');
+  let bankEl = card.querySelector('#sentenceBank');
+  let fb = card.querySelector('#sentenceFb');
+
+  function draw() {
+    builtEl.innerHTML = built.map((w, i) => `<button class="word-chip" data-bidx="${i}">${w}</button>`).join('');
+    bankEl.innerHTML = bank.map((w, i) => `<button class="word-chip" data-aidx="${i}">${w}</button>`).join('');
+
+    builtEl.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        let i = parseInt(b.dataset.bidx);
+        let w = built.splice(i, 1)[0];
+        bank.push(w);
+        draw();
+      };
+    });
+
+    bankEl.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        let i = parseInt(b.dataset.aidx);
+        let w = bank.splice(i, 1)[0];
+        built.push(w);
+        draw();
+      };
+    });
+  }
+
+  draw();
+
+  let checked = false;
+  card.querySelector('#checkSentence').onclick = () => {
+    if (checked) return;
+    checked = true;
+    let made = built.join('');
+    let ok = norm(made) === norm(item.answer);
+    if (ok) {
+      scores.sent += 15;
+      document.querySelector('#sentScore').textContent = scores.sent;
+      updateHeaderStats();
+    }
+    mark(ok, fb, `<div>Câu mẫu: <b>${item.answer}</b></div>`);
+    speakText(item.say || item.answer);
+  };
+
+  card.querySelector('#resetSentence').onclick = () => renderSentence();
+  card.querySelector('#nextSentence').onclick = () => {
+    states.sentence = (pos + 1) % DATA.sentence.length;
+    if (states.sentence === 0) decks.sentence = shuffledIndexes(DATA.sentence.length);
+    renderSentence();
+  };
+}
+
+function renderVocab() {
+  let unit = document.querySelector('#unitFilter').value;
+  let q = document.querySelector('#vocabSearch').value.toLowerCase();
+  let rows = DATA.vocab.filter(v => (unit === 'all' || v.unit === unit) && [v.hanzi, v.pinyin, v.vi, v.en].join(' ').toLowerCase().includes(q));
+  
+  document.querySelector('#vocabGrid').innerHTML = rows.map(v => `
+    <div class="vocab-card" data-say="${v.hanzi}">
+      <span class="unit">${v.unit}</span>
+      <div class="hanzi">${v.hanzi}</div>
+      <div class="pinyin">${v.pinyin}</div>
+      <div class="meaning"><b>VI:</b> ${v.vi}<br><b>EN:</b> ${v.en}</div>
+      <div style="margin-top:8px;color:#a06420;font-size:12px">🔊 Bấm thẻ để nghe</div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.vocab-card').forEach(c => {
+    c.onclick = () => speakText(c.dataset.say);
+  });
+}
+
+function resetAll() {
+  scores = { mcq: 0, read: 0, sent: 0 };
+  states = { mcq: 0, read: 0, sentence: 0 };
+  initDecks();
+  updateHeaderStats();
+  renderVocab();
+  renderMCQ();
+  renderRead();
+  renderSentence();
+}
+
+window.onload = () => {
+  initDecks();
+  updateHeaderStats();
+  renderVocab();
+  renderMCQ();
+  renderRead();
+  renderSentence();
+};
+</script>
+</body>
+</html>
